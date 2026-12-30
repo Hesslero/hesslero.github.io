@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { parseProjectData } from '../lib/projects';
 
 // Import all description files
 const esDescriptions = import.meta.glob('../project-descriptions/*/descripcion.md', { query: '?raw', import: 'default' });
@@ -27,26 +28,6 @@ const visibleProjectFolders = [
 ];
 
 const filteredFolders = projectFolders.filter(folder => visibleProjectFolders.includes(folder));
-
-function parseProjectData(content: string) {
-    const lines = content.split('\n');
-    const title = lines[0].replace(/# /g, '').trim();
-    const summary = lines[1].trim();
-    
-    const stackIndex = lines.findIndex(l => l.includes('## Stack'));
-    const linksIndex = lines.findIndex(l => l.includes('## Links'));
-    
-    const stack = stackIndex !== -1 ? lines[stackIndex + 1].split(',').map(s => s.trim()) : [];
-    const linksRaw = linksIndex !== -1 ? lines.slice(linksIndex + 1).filter(l => l.trim()) : [];
-    
-    const links = linksRaw.map(l => {
-        const match = l.match(/\[(.*)\]\((.*)\)/);
-        if (match) return { label: match[1], url: match[2] };
-        return { label: l.trim(), url: null };
-    });
-
-    return { title, summary, stack, links };
-}
 
 const projects = await Promise.all(filteredFolders.map(async (folder) => {
     const esPath = `../project-descriptions/${folder}/descripcion.md`;

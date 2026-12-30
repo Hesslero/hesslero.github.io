@@ -1,9 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Closing from '../../components/Closing.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import ZoomImage from '../../components/ZoomImage.astro';
 import { projects, type Project } from '../../lib/projects';
 
 export function getStaticPaths() {
@@ -53,9 +54,10 @@ const t = {
 				<ul class="gallery">
 					{project.images.map((image, i) => (
 						<li class="shot">
-							<Image
+							<ZoomImage
 								src={image}
 								alt={`${project.es.title}, captura ${i + 1}`}
+								group="gallery"
 								widths={[480, 800, 1200, 1800]}
 								sizes={i === 0 ? '(min-width: 1200px) 1152px, 92vw' : '(min-width: 1200px) 560px, 92vw'}
 								loading={i === 0 ? 'eager' : 'lazy'}
@@ -70,6 +72,7 @@ const t = {
 	</main>
 
 	<Footer />
+	<Lightbox />
 </Layout>
 
 <style>
@@ -119,11 +122,6 @@ const t = {
 		align-self: start;
 	}
 
-	.gallery img {
-		width: 100%;
-		height: auto;
-	}
-
 	@media (min-width: 800px) {
 		.intro {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -142,11 +140,6 @@ const t = {
 
 		.gallery li:not(:first-child) {
 			aspect-ratio: 1920 / 950;
-		}
-
-		.gallery li:not(:first-child) img {
-			height: 100%;
-			object-fit: cover;
 		}
 	}
 </style>

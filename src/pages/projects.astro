@@ -1,9 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Closing from '../components/Closing.astro';
+import Lightbox from '../components/Lightbox.astro';
+import ZoomImage from '../components/ZoomImage.astro';
 import { projects } from '../lib/projects';
 
 const t = {
@@ -30,9 +31,10 @@ const t = {
 			{projects.map((project, i) => (
 				<li>
 					<div class="shot">
-						<Image
+						<ZoomImage
 							src={project.images[0]}
-							alt=""
+							alt={project.es.title}
+							group={project.slug}
 							widths={[480, 800, 1200]}
 							sizes="(min-width: 1200px) 640px, (min-width: 860px) 55vw, 92vw"
 							loading={i === 0 ? 'eager' : 'lazy'}
@@ -60,6 +62,7 @@ const t = {
 	</main>
 
 	<Footer />
+	<Lightbox />
 </Layout>
 
 <style>
@@ -73,13 +76,7 @@ const t = {
 	.shot {
 		align-self: start;
 		aspect-ratio: 1920 / 950;
-	}
-
-	.shot img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: top;
+		--zoom-position: top;
 	}
 
 	h2 {

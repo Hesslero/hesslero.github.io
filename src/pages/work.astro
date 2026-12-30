@@ -2,77 +2,81 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Closing from '../components/Closing.astro';
 import { workExperience } from '../data/work';
 
-const translations = {
-    subtitle: { en: 'My Journey', es: 'Mi Trayectoria' },
-    title: { en: 'Work Experience', es: 'Experiencia Laboral' },
-    description: { en: 'A timeline of my professional journey and achievements.', es: 'Una línea de tiempo de mi trayectoria profesional y logros.' }
+const t = {
+	title: { en: 'Work experience', es: 'Experiencia laboral' },
+	description: {
+		en: 'A timeline of my professional journey and achievements.',
+		es: 'Una línea de tiempo de mi trayectoria profesional y logros.',
+	},
 };
 ---
 
-<Layout title={`Work | Hesler Zacasa`}>
+<Layout title="Work | Hesler Zacasa">
 	<Header />
-	
-	<main class="min-h-screen px-4 sm:px-6 md:px-6">
-		<section class="max-w-3xl mx-auto min-h-[calc(100vh-5rem)] pt-24 sm:pt-32 md:pt-48 pb-16 sm:pb-24 fade-in px-2 sm:px-0">
-			<div class="max-w-2xl mb-12 sm:mb-16">
-				<p class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 mb-3 sm:mb-4 tracking-wider uppercase" data-en={translations.subtitle.en} data-es={translations.subtitle.es}>{translations.subtitle.en}</p>
-				<h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white" data-en={translations.title.en} data-es={translations.title.es}>
-					{translations.title.en}
-				</h1>
-				<p class="mt-3 sm:mt-4 text-sm sm:text-lg text-gray-600 dark:text-gray-400" data-en={translations.description.en} data-es={translations.description.es}>
-					{translations.description.en}
-				</p>
-			</div>
 
-			<div class="space-y-8 sm:space-y-12 parallax-section">
-				{
-					workExperience.map((work, index) => (
-						<div class="relative pl-6 sm:pl-8 border-l-2 border-gray-200 dark:border-gray-700 bg-transparent group cursor-pointer hover:scale-105 transition-all">
-							<div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-gray-400 dark:bg-gray-500 group-hover:scale-125 transition-transform"></div>
-							<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2 gap-2 sm:gap-0">
-								<h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white" data-en={work.title} data-es={work.titleES}>{work.title}</h3>
-								<span class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium" data-en={work.year} data-es={work.yearES}>{work.year}</span>
-							</div>
-							<p class="text-sm sm:text-lg text-gray-600 dark:text-gray-400 font-medium mb-2 sm:mb-3">{work.company}</p>
-							<p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed" data-en={work.description} data-es={work.descriptionES}>{work.description}</p>
-						</div>
-					))
-				}
-			</div>
-		</section>
+	<main>
+		<div class="wrap page-head">
+			<h1 data-en={t.title.en} data-es={t.title.es}>{t.title.es}</h1>
+			<p class="lead" data-en={t.description.en} data-es={t.description.es}>{t.description.es}</p>
+		</div>
+
+		<ul class="wrap jobs">
+			{workExperience.map((job) => (
+				<li>
+					<p class="dates" data-en={job.year} data-es={job.yearES}>{job.yearES}</p>
+					<div>
+						<h2 data-en={job.title} data-es={job.titleES}>{job.titleES}</h2>
+						<p class="company">{job.company}</p>
+						<p class="description" data-en={job.description} data-es={job.descriptionES}>{job.descriptionES}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+
+		<Closing />
 	</main>
 
 	<Footer />
-
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			const observerOptions = {
-				root: null,
-				rootMargin: '0px',
-				threshold: 0.1
-			};
-
-			const observer = new IntersectionObserver((entries) => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('visible');
-					}
-				});
-			}, observerOptions);
-
-			document.querySelectorAll('.fade-in').forEach(el => {
-				observer.observe(el);
-			});
-
-			window.addEventListener('scroll', () => {
-				const scrolled = window.pageYOffset;
-				document.querySelectorAll('.parallax-section').forEach(section => {
-					const speed = 0.05;
-					(section as HTMLElement).style.transform = `translateY(${scrolled * speed}px)`;
-				});
-			});
-		});
-	</script>
 </Layout>
+
+<style>
+	.jobs li {
+		display: grid;
+		gap: 0.75rem 3rem;
+		padding-block: clamp(2rem, 4vw, 3rem);
+		border-top: 1px solid var(--line);
+	}
+
+	.dates {
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	h2 {
+		font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+	}
+
+	.company {
+		margin-top: 0.35rem;
+		color: var(--accent);
+		font-size: 1.125rem;
+		font-weight: 600;
+	}
+
+	.description {
+		max-width: 68ch;
+		margin-top: 1rem;
+		line-height: 1.65;
+		text-wrap: pretty;
+	}
+
+	@media (min-width: 720px) {
+		.jobs li {
+			grid-template-columns: 11rem minmax(0, 1fr);
+			align-items: baseline;
+		}
+	}
+</style>

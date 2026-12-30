@@ -3,22 +3,12 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
-const translations = {
-	getInTouch: { en: "Get in Touch", es: "Contactar" },
-	letConnect: { en: "Let's Connect", es: "Conectemos" },
+const t = {
+	title: { en: "Let's connect", es: "Conectemos" },
 	description: {
 		en: "Have a project in mind or want to collaborate? I'd love to hear from you.",
 		es: "¿Tienes un proyecto en mente o quieres colaborar? Me encantaría saber de ti.",
 	},
-	connectElsewhere: {
-		en: "Connect Elsewhere",
-		es: "Conéctate en otros lugares",
-	},
-	description2: {
-		en: "Feel free to reach out through any of these platforms. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.",
-		es: "Siéntete libre de contactarme a través de cualquiera de estas plataformas. Siempre estoy abierto a discutir nuevos proyectos, ideas creativas u oportunidades de ser parte de tus visiones.",
-	},
-	contactInfo: { en: "Contact Info", es: "Información de Contacto" },
 };
 
 const socialLinks = [
@@ -34,11 +24,13 @@ const socialLinks = [
 	},
 	{
 		name: "Resume",
+		nameES: "Currículum",
 		icon: "M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-3H8v-2h8v2zm-3-5V3.5L15.5 7H13z",
 		href: "https://1drv.ms/f/c/32a4f06af35d1961/IgDtwKnLUglsQpy9t7GjCyOZAdSpTwKFVFU9JdFbDGnxI6E?e=xZPd4K",
 	},
 	{
 		name: "Email",
+		nameES: "Correo",
 		icon: "M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z",
 		href: "mailto:onandyzacasa@hotmail.es",
 	},
@@ -48,106 +40,66 @@ const socialLinks = [
 <Layout title="Contact | Hesler Zacasa">
 	<Header />
 
-	<main class="min-h-screen px-4 sm:px-6 md:px-6">
-		<section
-			class="max-w-3xl mx-auto min-h-[calc(100vh-5rem)] pt-24 sm:pt-32 md:pt-48 pb-16 sm:pb-24 fade-in px-2 sm:px-0"
-		>
-			<div class="max-w-2xl mb-12 sm:mb-16">
-				<p
-					class="text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 mb-3 sm:mb-4 tracking-wider uppercase"
-					data-en={translations.getInTouch.en}
-					data-es={translations.getInTouch.es}
-				>
-					{translations.getInTouch.en}
-				</p>
-				<h1
-					class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white"
-					data-en={translations.letConnect.en}
-					data-es={translations.letConnect.es}
-				>
-					{translations.letConnect.en}
-				</h1>
-				<p
-					class="mt-3 sm:mt-4 text-sm sm:text-lg text-gray-600 dark:text-gray-400"
-					data-en={translations.description.en}
-					data-es={translations.description.es}
-				>
-					{translations.description.en}
-				</p>
-			</div>
+	<main>
+		<div class="wrap page-head">
+			<h1 data-en={t.title.en} data-es={t.title.es}>{t.title.es}</h1>
+			<p class="lead" data-en={t.description.en} data-es={t.description.es}>{t.description.es}</p>
+		</div>
 
-			<div class="parallax-section">
-				<h2
-					class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-6 sm:mb-8"
-					data-en={translations.connectElsewhere.en}
-					data-es={translations.connectElsewhere.es}
-				>
-					{translations.connectElsewhere.en}
-				</h2>
-				<p
-					class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed"
-					data-en={translations.description2.en}
-					data-es={translations.description2.es}
-				>
-					{translations.description2.en}
-				</p>
-				<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-					{
-						socialLinks.map((social) => (
-							<a
-								href={social.href}
-								class="animated-border cursor-pointer flex items-center gap-3 p-3 sm:p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-gray-900 dark:hover:border-gray-500 transition-all hover:scale-105 group"
-							>
-								<svg
-									class="w-5 sm:w-6 h-4 sm:h-4 text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors flex-shrink-0"
-									fill="currentColor"
-									viewBox="0 0 24 24"
-								>
-									<path d={social.icon} />
-								</svg>
-								<span class="text-xs sm:text-sm font-medium text-gray-900 dark:text-white group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">
-									{social.name}
-								</span>
-							</a>
-						))
-					}
-				</div>
-			</div>
-		</section>
+		<ul class="wrap links">
+			{socialLinks.map((social) => (
+				<li>
+					<a href={social.href}>
+						<svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+							<path d={social.icon} />
+						</svg>
+						<span data-en={social.name} data-es={social.nameES ?? social.name}>{social.nameES ?? social.name}</span>
+					</a>
+				</li>
+			))}
+		</ul>
 	</main>
 
 	<Footer />
-
-	<script>
-		document.addEventListener("DOMContentLoaded", () => {
-			const observerOptions = {
-				root: null,
-				rootMargin: "0px",
-				threshold: 0.1,
-			};
-
-			const observer = new IntersectionObserver((entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("visible");
-					}
-				});
-			}, observerOptions);
-
-			document.querySelectorAll(".fade-in").forEach((el) => {
-				observer.observe(el);
-			});
-
-			window.addEventListener("scroll", () => {
-				const scrolled = window.pageYOffset;
-				document
-					.querySelectorAll(".parallax-section")
-					.forEach((section) => {
-						const speed = 0.05;
-						(section as HTMLElement).style.transform =
-							`translateY(${scrolled * speed}px)`;
-					});
-			});
-		});
-	</script>
 </Layout>
+
+<style>
+	main {
+		min-height: calc(100svh - var(--header-height) - 6rem);
+		padding-bottom: clamp(3rem, 8vw, 6rem);
+	}
+
+	.links li {
+		border-top: 1px solid var(--line);
+	}
+
+	.links li:last-child {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.links a {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		padding-block: 1.5rem;
+		font-size: clamp(1.35rem, 3vw, 1.9rem);
+		font-stretch: 118%;
+		font-weight: 700;
+		line-height: 1.2;
+		transition: color 200ms ease;
+	}
+
+	.links a:hover {
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
+	}
+
+	.links svg {
+		flex-shrink: 0;
+		width: 1.75rem;
+		height: 1.75rem;
+		color: var(--accent);
+	}
+</style>

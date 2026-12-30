@@ -109,20 +109,18 @@ El toggle de modo oscuro/claro está disponible en el encabezado. La preferencia
 Edita los siguientes archivos para personalizar tu portafolio:
 
 - `src/pages/index.astro` - Perfil, sobre mí y tech stack
-- `src/pages/work.astro` - Entradas de experiencia laboral
+- `src/data/work.ts` - Entradas de experiencia laboral (inicio y página de trabajo)
+- `src/lib/projects.ts` - Proyectos visibles y su orden; los tres primeros salen en el inicio
 - `src/pages/contact.astro` - Información de contacto y enlaces sociales
 - `src/components/Header.astro` - Estructura de navegación
 
 ### Modificar Colores
 
-Edita `tailwind.config.mjs` para personalizar el esquema de colores. El portafolio utiliza:
-- Fondo: white/gray-950
-- Texto: gray-900/white (consciente del dark mode)
-- Acentos: gradientes arcoíris en animaciones
+Edita las variables (`--bg`, `--ink`, `--muted`, `--accent`, `--brand`) al inicio de `src/styles/global.css`. Hay un juego para el tema claro y otro para el oscuro, y se aplican a todo el sitio.
 
-### Actualizar Visualización de Tech Stack
+### Actualizar Tecnologías
 
-El ticker de tecnologías en la página de inicio se puede editar en `src/pages/index.astro`. Modifica el array de tecnologías con las tuyas propias.
+Edita el array `techGroups` en `src/pages/index.astro`.
 
 ## 📦 Compilar e Implementar
 

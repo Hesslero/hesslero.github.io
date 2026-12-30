@@ -11,7 +11,7 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<Analytics />
@@ -20,8 +20,14 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<script is:inline>
+			// Runs before first paint so the saved theme and language don't flash.
+			document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+			document.documentElement.lang = document.documentElement.dataset.lang = localStorage.getItem('lang') || 'es';
+		</script>
 	</head>
-	<body class="bg-white dark:bg-gray-950 transition-colors duration-300">
+	<body>
 		<slot />
 		<script>
 			declare global {

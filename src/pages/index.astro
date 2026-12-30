@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { parseProjectData } from "../lib/projects";
+import Closing from "../components/Closing.astro";
+import { projects } from "../lib/projects";
 import { workExperience } from "../data/work";
 import heroAvatar from "../assets/hero-avatar.png";
 import badgeHr from "../assets/badges/Credential_Badge_-_Certified_Implementation_Specialist_-_Human_Resources.png";
@@ -31,37 +31,17 @@ const t = {
 	allExperience: { en: "Full work history", es: "Trayectoria completa" },
 	tech: { en: "Tech stack", es: "Tecnologías" },
 	certifications: { en: "Accreditations", es: "Acreditaciones" },
-	closing: {
-		en: "Have a project or a role in mind?",
-		es: "¿Tienes un proyecto o una vacante en mente?",
-	},
 };
-
-const descriptions = import.meta.glob<string>(
-	"../project-descriptions/*/*.md",
-	{ query: "?raw", import: "default", eager: true },
-);
-
-const covers: { slug: string; image: ImageMetadata }[] = [
-	{ slug: "Lazuli", image: (await import("../assets/Lazuli/01-portada.png")).default },
-	{ slug: "SAIF", image: (await import("../assets/SAIF/01-homepage.png")).default },
-	{ slug: "Tecpoint", image: (await import("../assets/Tecpoint/tecpoint.png")).default },
-];
 
 const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0];
 
-const featured = covers.map(({ slug, image }) => {
-	const base = `../project-descriptions/${slug}`;
-	const es = parseProjectData(descriptions[`${base}/descripcion.md`]);
-	const en = parseProjectData(descriptions[`${base}/descripcion.en.md`]);
-	return {
-		slug,
-		image,
-		name: es.title.split(":")[0],
-		es: firstSentence(es.summary),
-		en: firstSentence(en.summary),
-	};
-});
+const featured = projects.slice(0, 3).map(({ slug, images, es, en }) => ({
+	slug,
+	image: images[0],
+	name: es.title.split(":")[0],
+	es: firstSentence(es.summary),
+	en: firstSentence(en.summary),
+}));
 
 const techGroups = [
 	{
@@ -187,12 +167,7 @@ const certifications = [
 			</ul>
 		</section>
 
-		<section class="closing">
-			<div class="wrap">
-				<h2 data-en={t.closing.en} data-es={t.closing.es}>{t.closing.es}</h2>
-				<a class="button" href="/contact" data-en={t.contact.en} data-es={t.contact.es}>{t.contact.es}</a>
-			</div>
-		</section>
+		<Closing />
 	</main>
 
 	<Footer />
@@ -220,84 +195,16 @@ const certifications = [
 	</script>
 </Layout>
 
-<style is:global>
-	@font-face {
-		font-family: "Archivo";
-		src: url("/fonts/archivo-latin.woff2") format("woff2");
-		font-weight: 100 900;
-		font-stretch: 62% 125%;
-		font-display: swap;
-	}
-
-	/* The palette lives on body so the footer blends in, on this page only. */
-	body:has(> .home) {
-		--bg: #f6f7f4;
-		--ink: #15211c;
-		--muted: #53635c;
-		--accent: #243e36;
-		--on-accent: #ffffff;
-		--line: #d5dbd4;
-		--brand: #243e36;
-		background: var(--bg);
-	}
-
-	.dark body:has(> .home) {
-		--bg: #0e1613;
-		--ink: #ecf1ee;
-		--muted: #a3b3ab;
-		--accent: #8fc7ad;
-		--on-accent: #0e1613;
-		--line: #2a3832;
-	}
-
-	body:has(> .home) > footer {
-		margin-top: 0;
-		border: 0;
-		background: var(--bg);
-	}
-</style>
-
 <style>
 	.home {
-		color: var(--ink);
-		font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
-		line-height: 1.55;
 		overflow-x: clip;
-	}
-
-	.wrap {
-		width: min(100% - 2.5rem, 72rem);
-		margin-inline: auto;
-	}
-
-	h1,
-	h2 {
-		font-stretch: 118%;
-		font-weight: 800;
-		letter-spacing: -0.025em;
-		text-wrap: balance;
-	}
-
-	h2 {
-		font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-		line-height: 1.12;
-	}
-
-	h3 {
-		font-weight: 700;
-		line-height: 1.25;
-	}
-
-	a:focus-visible {
-		outline: 3px solid var(--accent);
-		outline-offset: 4px;
 	}
 
 	/* Hero */
 	.hero {
 		display: grid;
 		gap: 3rem;
-		padding-top: 7rem;
+		padding-top: 3rem;
 	}
 
 	.hero-copy {
@@ -337,38 +244,6 @@ const certifications = [
 		margin-block: 2rem 1.5rem;
 	}
 
-	.button {
-		display: inline-flex;
-		align-items: center;
-		min-height: 3rem;
-		padding: 0.75rem 1.6rem;
-		border-radius: 4px;
-		background: var(--accent);
-		color: var(--on-accent);
-		font-weight: 650;
-		transition: opacity 200ms ease;
-	}
-
-	.button:hover {
-		opacity: 0.86;
-	}
-
-	.text-link {
-		display: inline-flex;
-		align-items: center;
-		min-height: 2.75rem;
-		color: var(--accent);
-		font-weight: 650;
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.3em;
-		transition: text-decoration-thickness 200ms ease;
-	}
-
-	.text-link:hover {
-		text-decoration-thickness: 3px;
-	}
-
 	.availability {
 		color: var(--muted);
 		font-weight: 550;
@@ -395,14 +270,14 @@ const certifications = [
 			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
 			align-items: stretch;
 			gap: 2.5rem;
-			min-height: min(46rem, 100svh);
-			padding-top: 7rem;
+			min-height: min(42rem, 100svh - var(--header-height));
+			padding-top: 0;
 			padding-left: max(1.25rem, calc((100% - 72rem) / 2));
 		}
 
 		.hero-copy {
 			align-self: center;
-			padding: 0 0 3rem;
+			padding: 3rem 0;
 		}
 
 		h1 {
@@ -443,9 +318,6 @@ const certifications = [
 
 	.shot {
 		aspect-ratio: 1920 / 950;
-		overflow: hidden;
-		border: 1px solid var(--line);
-		border-radius: 4px;
 	}
 
 	.shot img {
@@ -545,35 +417,6 @@ const certifications = [
 		line-height: 1.35;
 	}
 
-	.closing {
-		margin-top: clamp(5rem, 10vw, 8rem);
-		padding-block: clamp(3.5rem, 7vw, 6rem);
-		background: var(--brand);
-		color: #ffffff;
-	}
-
-	.closing .wrap {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
-	}
-
-	.closing h2 {
-		max-width: 20ch;
-		font-size: clamp(1.9rem, 4.4vw, 3.25rem);
-	}
-
-	.closing .button {
-		background: #ffffff;
-		color: #243e36;
-	}
-
-	.closing a:focus-visible {
-		outline-color: #ffffff;
-	}
-
 	@media (min-width: 720px) {
 		.projects {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -598,12 +441,6 @@ const certifications = [
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.shot img,
-		.button,
-		.text-link {
-			transition: none;
-		}
-
 		.projects a:hover img {
 			transform: none;
 		}

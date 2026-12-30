@@ -1,0 +1,47 @@
+---
+const t = {
+	closing: {
+		en: "Have a project or a role in mind?",
+		es: "¿Tienes un proyecto o una vacante en mente?",
+	},
+	contact: { en: "Get in touch", es: "Contactar" },
+};
+---
+
+<section class="closing">
+	<div class="wrap">
+		<h2 data-en={t.closing.en} data-es={t.closing.es}>{t.closing.es}</h2>
+		<a class="button" href="/contact" data-en={t.contact.en} data-es={t.contact.es}>{t.contact.es}</a>
+	</div>
+</section>
+
+<style>
+	.closing {
+		margin-top: clamp(5rem, 10vw, 8rem);
+		padding-block: clamp(3.5rem, 7vw, 6rem);
+		background: var(--brand);
+		color: #ffffff;
+	}
+
+	.wrap {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	h2 {
+		max-width: 20ch;
+		font-size: clamp(1.9rem, 4.4vw, 3.25rem);
+	}
+
+	.button {
+		background: #ffffff;
+		color: #243e36;
+	}
+
+	.button:focus-visible {
+		outline-color: #ffffff;
+	}
+</style>
